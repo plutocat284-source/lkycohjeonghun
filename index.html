@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="origin">
+
+<title>부대표 후보 오정훈</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    background: #101D36;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* INTRO */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: white;
+    color: #111C32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.intro.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-logo {
+    position: absolute;
+    width: min(75vw, 600px);
+    max-height: 65vh;
+    object-fit: contain;
+    opacity: 0;
+    animation: logoAppear 1s ease forwards;
+}
+
+.intro-name {
+    position: absolute;
+    width: 90%;
+    text-align: center;
+    font-size: clamp(27px, 4.5vw, 48px);
+    line-height: 1.6;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    opacity: 0;
+}
+
+.intro-name p {
+    font-size: 0.58em;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.intro-name h1 {
+    font-size: 1em;
+    font-weight: 900;
+}
+
+.intro-name .intro-number {
+    color: #F04A50;
+}
+
+@keyframes logoAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes nameAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADER */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #EEEEEE;
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: 0.8s ease;
+}
+
+header.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.header-logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #111C32;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav a {
+    color: #111C32;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* HERO IMAGE */
+
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    overflow: hidden;
+    background: #101D36 url('./together.png') center center / cover no-repeat;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(8, 17, 35, 0.05),
+        rgba(8, 17, 35, 0.15),
+        rgba(8, 17, 35, 0.45)
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+
+    left: 50%;
+    bottom: 12%;
+    transform: translate(-50%, 35px);
+
+    width: 90%;
+    max-width: 950px;
+    text-align: center;
+
+    opacity: 0;
+    transition: 1.2s ease;
+}
+
+.hero-content.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.hero-label {
+    font-size: 17px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 78px);
+    line-height: 1.25;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: #FFFFFF;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+}
+
+.hero h1 span {
+    color: #FF5963;
+}
+
+.hero-subtitle {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+/* TEAM */
+
+.team-section {
+    background: #FFFFFF;
+    color: #111C32;
+    padding: 125px 9% 145px;
+}
+
+.section-label {
+    color: #F05259;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 65px;
+    color: #111C32;
+}
+
+.section-title span {
+    color: #F04A50;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.team-card {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E8E8E8;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    transition: transform 0.4s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+}
+
+.team-photo {
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    object-fit: cover;
+    display: block;
+    background: #F1F1F1;
+}
+
+.team-info {
+    padding: 30px 27px 35px;
+}
+
+.team-info h3 {
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: #111C32;
+}
+
+.team-info ul {
+    list-style: none;
+}
+
+.team-info li {
+    color: #626C7D;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+.team-info li::before {
+    content: "— ";
+    color: #F04A50;
+    font-weight: 900;
+}
+
+
+/* CANDIDATE INTRODUCTION */
+
+.candidate-intro-section {
+    background: #101D36;
+    color: #FFFFFF;
+    padding: 120px 9% 130px;
+}
+
+.candidate-intro-title {
+    font-size: clamp(40px, 5vw, 62px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin-bottom: 55px;
+    color: #FFFFFF;
+}
+
+.candidate-intro-hero {
+    position: relative;
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 9%;
+    background: url('./me.png') center center / cover no-repeat;
+    overflow: hidden;
+}
+
+.candidate-intro-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 17, 35, 0.62);
+}
+
+.candidate-intro-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.candidate-intro-hero h3 {
+    font-size: clamp(36px, 5vw, 65px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.35;
+    margin-bottom: 30px;
+    color: #FFFFFF;
+}
+
+.candidate-intro-message {
+    max-width: 850px;
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 2;
+    font-weight: 500;
+    color: #FFFFFF;
+    word-break: keep-all;
+}
+
+.candidate-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.candidate-info-card {
+    background: #FFFFFF;
+    color: #111C32;
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+.candidate-info-card h3 {
+    font-size: 25px;
+    font-weight: 900;
+    margin-bottom: 25px;
+    color: #111C32;
+    border-bottom: 3px solid #F04A50;
+    padding-bottom: 15px;
+}
+
+.candidate-info-card ul {
+    list-style: none;
+}
+
+.candidate-info-card li {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #626C7D;
+    margin-bottom: 10px;
+    word-break: keep-all;
+}
+
+.candidate-info-card li::before {
+    content: "— ";
+    color: #F04A50;
+    font-weight: 900;
+}
+
+.candidate-schedule {
+    grid-column: 1 / -1;
+}
+
+.candidate-schedule-date {
+    font-size: 17px;
+    font-weight: 800;
+    color: #D82936;
+    margin-bottom: 20px;
+}
+
+.candidate-schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 17px 0;
+    border-bottom: 1px solid #E8E8E8;
+}
+
+.candidate-schedule-time {
+    min-width: 75px;
+    font-size: 17px;
+    font-weight: 900;
+    color: #111C32;
+}
+
+.candidate-schedule-activity {
+    font-size: 16px;
+    font-weight: 600;
+    color: #626C7D;
+}
+
+@media(max-width: 800px) {
+    .candidate-intro-section {
+        padding: 90px 7%;
+    }
+
+    .candidate-intro-title {
+        margin-bottom: 35px;
+    }
+
+    .candidate-intro-hero {
+        min-height: 500px;
+        padding: 55px 7%;
+    }
+
+    .candidate-info-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .candidate-info-card {
+        padding: 27px 23px;
+    }
+
+    .candidate-schedule {
+        grid-column: auto;
+    }
+}
+
+
+/* PLEDGE */
+
+.pledge-section {
+    position: relative;
+    background: url('./picture4.png') center center / cover no-repeat;
+    color: #111C32;
+    padding: 130px 9%;
+}
+
+.pledge-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.82);
+    z-index: 0;
+}
+
+.pledge-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.pledge-top {
+    color: #D82936;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+.pledge-title {
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin-bottom: 65px;
+}
+
+.pledge-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 0;
+}
+
+.pledge-list {
+    display: flex;
+    flex-direction: column;
+    gap: 42px;
+}
+
+.pledge-item {
+    border-left: 4px solid #D82936;
+    padding-left: 25px;
+}
+
+.pledge-item h3 {
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.pledge-item p {
+    color: #626C7D;
+    font-size: 16px;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+.pledge-image {
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* VIDEO BUTTON */
+
+/* 영상 미리보기 */
+.pledge-video-wrap {
+    width: min(100%, 760px);
+    margin: 45px auto 20px;
+    text-align: center;
+}
+
+.pledge-video-preview {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #111C32;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.16);
+}
+
+.pledge-video-preview iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.pledge-video-button {
+    display: inline-flex;
+    margin-top: 22px;
+    padding: 15px 35px;
+    border-radius: 6px;
+    background: #D82936;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.pledge-video-button:hover {
+    background: #B91F2B;
+    transform: translateY(-3px);
+}
+
+/* CARD NEWS */
+
+/* 중앙 집중형 카드뉴스 */
+
+.cardnews-track-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    height: 490px;
+    margin: 0 auto;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.cardnews-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.cardnews-slide {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: min(340px, 55vw);
+    height: 440px;
+
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+
+    background: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,.18);
+
+    cursor: pointer;
+
+    transform: translate(-50%, -50%) scale(.65);
+    opacity: 0;
+    filter: blur(3px);
+
+    transition:
+        transform .55s cubic-bezier(.22,.8,.25,1),
+        opacity .55s ease,
+        filter .55s ease;
+
+    pointer-events: none;
+}
+
+.cardnews-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    background: #F5F5F5;
+}
+
+.cardnews-slide.prev {
+    transform: translate(calc(-50% - 260px), -50%) scale(.72);
+    opacity: .38;
+    filter: blur(1.5px);
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.cardnews-slide.next {
+    transform: translate(calc(-50% + 260px), -50%) scale(.72);
+    opacity: .38;
+    filter: blur(1.5px);
+    z-index: 1;
+    pointer-events: auto;
+}
+
+.cardnews-slide.active {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    filter: blur(0);
+    z-index: 3;
+    pointer-events: auto;
+}
+
+.cardnews-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.cardnews-nav button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #111C32;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.cardnews-nav button:hover {
+    background: #D82936;
+    transform: scale(1.08);
+}
+
+.cardnews-counter {
+    color: #111C32;
+    font-size: 15px;
+    font-weight: 800;
+    min-width: 65px;
+}
+
+@media(max-width: 800px) {
+    .cardnews-track-wrap {
+        height: 390px;
+    }
+
+    .cardnews-slide {
+        width: min(250px, 58vw);
+        height: 340px;
+    }
+
+    .cardnews-slide.prev {
+        transform: translate(calc(-50% - 125px), -50%) scale(.72);
+    }
+
+    .cardnews-slide.next {
+        transform: translate(calc(-50% + 125px), -50%) scale(.72);
+    }
+}
+
+.cardnews-title {
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 30px;
+    color: #111C32;
+}
+
+.cardnews-slider {
+    position: relative;
+    width: min(100%, 650px);
+    margin: 0 auto;
+    overflow: hidden;
+    touch-action: pan-y;
+}
+
+.cardnews-image {
+    display: block;
+    width: 100%;
+    cursor: grab;
+    border-radius: 12px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+    transition: opacity 0.2s ease;
+}
+
+.cardnews-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(16,29,54,0.75);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.cardnews-arrow.left {
+    left: 12px;
+}
+
+.cardnews-arrow.right {
+    right: 12px;
+}
+
+/* VIDEO MODAL */
+
+.video-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    background: rgba(0,0,0,.90);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.video-modal.active {
+    display: flex;
+}
+
+.video-modal-inner {
+    position: relative;
+    width: min(900px, 100%);
+    aspect-ratio: 16 / 9;
+    background: #000;
+    box-shadow: 0 15px 50px rgba(0,0,0,.35);
+}
+
+.video-modal-inner iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-modal-close {
+    position: absolute;
+    top: -48px;
+    right: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+/* CARD NEWS MODAL */
+
+.cardnews-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0,0,0,0.88);
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.cardnews-modal.active {
+    display: flex;
+}
+
+.cardnews-modal img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.cardnews-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 42px;
+    cursor: pointer;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+
+footer {
+    background: #FFFFFF;
+    color: #111C32;
+    padding: 45px 9%;
+    border-top: 1px solid #EEEEEE;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.footer-name {
+    font-size: 19px;
+    font-weight: 900;
+    color: #111C32;
+}
+
+.footer-name span {
+    color: #F04A50;
+}
+
+.footer-copy {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #8490A3;
+}
+
+.footer-right {
+    font-size: 13px;
+    color: #626C7D;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+    header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .header-logo {
+        font-size: 18px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 650px;
+        padding: 0 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .team-section,
+    .pledge-section {
+        padding: 90px 7%;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .team-photo {
+        aspect-ratio: 16 / 11;
+    }
+
+    .pledge-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .pledge-image {
+        height: auto;
+        max-height: 500px;
+    }
+
+    .cardnews-section {
+        margin-top: 65px;
+    }
+.pledge-video-button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .video-modal {
+        padding: 12px;
+    }
+
+    .video-modal-close {
+        top: -42px;
+    }
+
+    .cardnews-title {
+        font-size: 23px;
+    }
+
+    .cardnews-modal {
+        padding: 15px;
+    }
+
+    .cardnews-modal img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+
+    .cardnews-close {
+        top: 10px;
+        right: 20px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .intro-name {
+        font-size: clamp(23px, 6vw, 36px);
+    }
+
+    .intro-name p {
+        font-size: 0.55em;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+
+    <img src="logo.png" class="intro-logo" id="introLogo" alt="로고">
+
+    <div class="intro-name" id="introName">
+        <p>자유대한청소년협의회</p>
+        <h1>
+            4대 부대표 후보<br>
+            <span class="intro-number">기호 2번</span> 오정훈
+        </h1>
+    </div>
+
+</div>
+
+<!-- HEADER -->
+
+<header id="header">
+
+    <a href="#" class="header-logo">
+        자유대한청소년협의회 4대 부대표 후보 오정훈
+    </a>
+
+<nav>
+    <a href="#hero">홈</a>
+    <a href="#team">함께하는 인원들</a>
+    <a href="#candidate-intro">후보 소개</a>
+    <a href="#pledge">공약</a>
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="hero">
+
+<!-- 메인 배경은 together.png 이미지로 표시 -->
+
+    <div class="hero-content" id="heroContent">
+
+        <div class="hero-label">
+            TOWARDS THE FUTURE OF LIBERTY
+        </div>
+
+        <!-- 메인 화면 제목은 기존 디자인 그대로 유지 -->
+
+        <h1>
+            미래를 향한 변화<br>
+            <span>오정훈</span>
+        </h1>
+
+        <div class="hero-subtitle">
+            함께 고민하고, 함께 나아가는 변화
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TEAM -->
+
+<section class="team-section" id="team">
+
+    <div class="reveal">
+
+        <div class="section-label">
+            TEAM
+        </div>
+
+        <h2 class="section-title">
+            함께하는 <span>인원들</span>
+        </h2>
+
+    </div>
+
+    <div class="team-grid">
+
+        <div class="team-card reveal">
+
+            <img src="picture1.png" class="team-photo" alt="팀원 사진">
+
+            <div class="team-info">
+                <h3>김상영</h3>
+                <ul>
+                    <li>제2대 자유대한청소년협의회 대표</li>
+                    <li>국민의힘 전남광주 대학생위원장</li>
+                    <li>전남광주 민간협치분과위원회 위원</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="team-card reveal">
+
+            <img src="picture2.png" class="team-photo" alt="팀원 사진">
+
+            <div class="team-info">
+                <h3>오정훈</h3>
+                <ul>
+                    <li>국민의힘 중앙디지털정당위원회 선거분과 위원</li>
+                    <li>국제천문연맹(IAU) WG330 분과위원</li>
+                    <li>(주)메인시퀀스 대표</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="team-card reveal">
+
+            <img src="picture3.png" class="team-photo" alt="팀원 사진">
+
+            <div class="team-info">
+                <h3>우승민</h3>
+                <ul>
+                    <li>제3대 자유대한청소년협의회 부대표</li>
+                    <li>국민의힘 인천시당 대학생위원회 부위원장</li>
+                    <li>국민의힘 중앙대학생위원회 위원</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CANDIDATE INTRODUCTION -->
+
+<section class="candidate-intro-section" id="candidate-intro">
+
+    <div class="reveal">
+        <h2 class="candidate-intro-title">
+            오정훈 소개
+        </h2>
+    </div>
+
+    <!-- 후보자 메시지 -->
+
+    <div class="candidate-intro-hero reveal">
+
+        <h3>
+            다시 일어서는,<br>
+            혁신된 자대청을 이끌 후보
+        </h3>
+
+        <p class="candidate-intro-message">
+            존경하는 자대청 회원 여러분,
+            저는 우리 회원 여러분의 아이디어를 직접 정책안으로 구체화하고
+            디지털 시대에 발맞추어 자대청을 혁신적인 협의회로 발전시키고
+            지역사회 및 시민들과 연계하여 활동할 수 있는 자대청을 만들겠습니다.
+        </p>
+
+    </div>
+
+    <!-- 경력 / 학력 / 일정 -->
+
+    <div class="candidate-info-grid">
+
+        <!-- 경력 -->
+
+        <div class="candidate-info-card reveal">
+
+            <h3>걸어온 길</h3>
+
+            <ul>
+                <li>국민의힘 중앙디지털정당위원회 선거분과에서 커뮤니티 별 정책 여론 평가</li>
+                <li>제9회 전국동시지방선거 청년 공약 픽 프로젝트 우수 정책 제안 (2호 정책)</li>
+                <li>국제천문연맹에서 전문가 - 아마추어 연계 천체물리학 교육 증진 프로젝트 추진</li>
+                <li>국제천문연맹에서 퀘이사의 블레이저 광도 주기성과 폭을 이용한 퀘이사의 기하학적 모델 역산 프로젝트 주도</li>
+            </ul>
+
+        </div>
+
+        <!-- 학력 -->
+
+        <div class="candidate-info-card reveal">
+
+            <h3>학력</h3>
+
+            <ul>
+                <li>대구오성중학교 졸업</li>
+                <li>경북고등학교 재학(3학년 서기)</li>
+            </ul>
+
+        </div>
+
+        <!-- 오정훈 후보 일정 -->
+
+        <div class="candidate-info-card candidate-schedule reveal">
+
+            <h3>오정훈 후보 일정</h3>
+
+            <div class="candidate-schedule-date">
+                12월 6일 (일)
+            </div>
+
+            <div class="candidate-schedule-item">
+                <span class="candidate-schedule-time">12:00</span>
+                <span class="candidate-schedule-activity">소개 홈페이지 개발</span>
+            </div>
+
+            <div class="candidate-schedule-item">
+                <span class="candidate-schedule-time">17:00</span>
+                <span class="candidate-schedule-activity">부대표 선거 정책 개발</span>
+            </div>
+
+            <div class="candidate-schedule-item">
+                <span class="candidate-schedule-time">19:00</span>
+                <span class="candidate-schedule-activity">부대표 선거 개발 정책 점검</span>
+            </div>
+
+            <div class="candidate-schedule-item">
+                <span class="candidate-schedule-time">20:00</span>
+                <span class="candidate-schedule-activity">개인 일정</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PLEDGE -->
+
+<section class="pledge-section" id="pledge">
+
+    <div class="reveal">
+
+        <div class="pledge-top">
+            PROMISE
+        </div>
+
+        <h2 class="pledge-title">
+            공약
+        </h2>
+
+    </div>
+
+    <div class="pledge-content">
+
+        <div class="pledge-list">
+
+            <div class="pledge-item reveal">
+                <h3>공약 01. 확대</h3>
+                <p>
+                    회원들과 함께 만든 아이디어와 정책들이,
+                    실제 국회의 현장에까지 나아갈 수 있도록 하겠습니다.
+                </p>
+            </div>
+
+            <div class="pledge-item reveal">
+                <h3>공약 02. 혁신</h3>
+                <p>
+                    기존의 아날로그 방식에 머무르지 않고,
+                    디지털 혁신을 통한 온라인 협의회를 꾸리겠습니다.
+                </p>
+            </div>
+
+            <div class="pledge-item reveal">
+                <h3>공약 03. 실용</h3>
+                <p>
+                    단순 협의와 논의에만 그치지 않고,
+                    실제 선거와 대한민국 정치의 진보를 위한 실용적 체계를 마련하겠습니다.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+<!-- 공약 영상 미리보기 -->
+<div class="pledge-video-wrap reveal">
+
+    <div class="pledge-video-preview">
+        <iframe
+            src="https://www.youtube.com/embed/v-VoXYYbEH0?controls=1&rel=0&playsinline=1"
+            title="공약 소개 영상"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <a
+        href="https://youtu.be/v-VoXYYbEH0"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="pledge-video-button">
+
+        ▶ 유튜브에서 영상 보기
+
+    </a>
+
+</div>
+
+<!-- CARD NEWS -->
+<div class="cardnews-section reveal">
+    <h3 class="cardnews-title">공약 카드뉴스</h3>
+
+    <div class="cardnews-track-wrap" id="cardnewsSlider">
+
+    <div class="cardnews-stage" id="cardnewsStage">
+
+        <button class="cardnews-slide prev"
+                id="cardPrev"
+                onclick="changeCardnews(-1)">
+            <img src="cardnews7.png" alt="이전 카드뉴스">
+        </button>
+
+        <button class="cardnews-slide active"
+                id="cardCurrent"
+                onclick="openCardnews(currentCardnews)">
+            <img src="cardnews.png" alt="현재 카드뉴스">
+        </button>
+
+        <button class="cardnews-slide next"
+                id="cardNext"
+                onclick="changeCardnews(1)">
+            <img src="cardnews2.png" alt="다음 카드뉴스">
+        </button>
+
+    </div>
+
+</div>
+
+<div class="cardnews-nav">
+
+    <button onclick="changeCardnews(-1)" aria-label="이전 카드뉴스">
+        &#10094;
+    </button>
+
+    <span class="cardnews-counter" id="cardnewsCounter">
+        01 / 07
+    </span>
+
+    <button onclick="changeCardnews(1)" aria-label="다음 카드뉴스">
+        &#10095;
+    </button>
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <div>
+
+            <div class="footer-name">
+                부대표 후보 <span>오 정 훈</span>
+            </div>
+
+            <div class="footer-copy">
+                COPYRIGHT © 2026 OH JEONGHUN
+                ALL RIGHTS RESERVED.
+            </div>
+
+        </div>
+
+        <div class="footer-right">
+            미래를 바라보는 자대청
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal" onclick="closePledgeVideo(event)">
+    <div class="video-modal-inner">
+        <button class="video-modal-close" type="button" onclick="closePledgeVideo(event)" aria-label="영상 닫기">&times;</button>
+        <iframe id="pledgeVideoFrame"
+            src=""
+            title="공약 소개 영상"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerpolicy="origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+
+<!-- CARD NEWS MODAL -->
+<div class="cardnews-modal" id="cardnewsModal" onclick="closeCardnews(event)">
+    <button class="cardnews-close" type="button" onclick="closeCardnews(event)" aria-label="닫기">&times;</button>
+    <button class="cardnews-arrow left" type="button" onclick="changeCardnews(-1)" aria-label="이전 카드뉴스">&#10094;</button>
+    <img id="cardnewsModalImage" src="cardnews.png" alt="확대된 공약 카드뉴스">
+    <button class="cardnews-arrow right" type="button" onclick="changeCardnews(1)" aria-label="다음 카드뉴스">&#10095;</button>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // INTRO
+    const intro = document.getElementById('intro');
+    const introLogo = document.getElementById('introLogo');
+    const introName = document.getElementById('introName');
+    const header = document.getElementById('header');
+    const heroContent = document.getElementById('heroContent');
+
+    window.setTimeout(() => {
+        if (!introLogo || !introName) return;
+        introLogo.style.transition = 'opacity 0.6s ease';
+        introLogo.style.opacity = '0';
+        window.setTimeout(() => {
+            introLogo.style.display = 'none';
+            introName.style.animation = 'nameAppear 0.9s ease forwards';
+        }, 600);
+    }, 1800);
+
+    window.setTimeout(() => {
+        intro?.classList.add('hide');
+        header?.classList.add('show');
+        heroContent?.classList.add('show');
+    }, 4800);
+
+    // SCROLL REVEAL
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealItems.forEach(element => observer.observe(element));
+    } else {
+        revealItems.forEach(element => element.classList.add('visible'));
+    }
+
+    // CARD NEWS: 7-image carousel
+    const cardnewsImages = [
+        'cardnews.png',
+        'cardnews2.png',
+        'cardnews3.png',
+        'cardnews4.png',
+        'cardnews5.png',
+        'cardnews6.png',
+        'cardnews7.png'
+    ];
+
+    const prevSlide = document.getElementById('cardPrev');
+    const currentSlide = document.getElementById('cardCurrent');
+    const nextSlide = document.getElementById('cardNext');
+    const counter = document.getElementById('cardnewsCounter');
+    const modal = document.getElementById('cardnewsModal');
+    const modalImage = document.getElementById('cardnewsModalImage');
+    const slider = document.getElementById('cardnewsSlider');
+
+    let currentCardnews = 0;
+    let isAnimating = false;
+    let slideTimer = null;
+
+    function wrapIndex(index) {
+        return (index + cardnewsImages.length) % cardnewsImages.length;
+    }
+
+    function updateModalImage() {
+        if (modalImage) {
+            modalImage.src = cardnewsImages[currentCardnews];
+            modalImage.alt = `공약 카드뉴스 ${currentCardnews + 1}`;
+        }
+    }
+
+    function renderCardnews() {
+        if (!prevSlide || !currentSlide || !nextSlide) return;
+
+        const previousIndex = wrapIndex(currentCardnews - 1);
+        const nextIndex = wrapIndex(currentCardnews + 1);
+
+        prevSlide.querySelector('img').src = cardnewsImages[previousIndex];
+        currentSlide.querySelector('img').src = cardnewsImages[currentCardnews];
+        nextSlide.querySelector('img').src = cardnewsImages[nextIndex];
+
+        prevSlide.querySelector('img').alt = `카드뉴스 ${previousIndex + 1}`;
+        currentSlide.querySelector('img').alt = `카드뉴스 ${currentCardnews + 1}`;
+        nextSlide.querySelector('img').alt = `카드뉴스 ${nextIndex + 1}`;
+
+        if (counter) {
+            counter.textContent =
+                `${String(currentCardnews + 1).padStart(2, '0')} / ${String(cardnewsImages.length).padStart(2, '0')}`;
+        }
+
+        if (modal?.classList.contains('active')) updateModalImage();
+    }
+
+    function changeCardnews(direction) {
+        if (isAnimating || !prevSlide || !currentSlide || !nextSlide) return;
+        isAnimating = true;
+
+        if (direction > 0) {
+            currentSlide.classList.replace('active', 'prev');
+            nextSlide.classList.replace('next', 'active');
+            prevSlide.classList.replace('prev', 'next');
+        } else {
+            currentSlide.classList.replace('active', 'next');
+            prevSlide.classList.replace('prev', 'active');
+            nextSlide.classList.replace('next', 'prev');
+        }
+
+        window.clearTimeout(slideTimer);
+        slideTimer = window.setTimeout(() => {
+            currentCardnews = wrapIndex(currentCardnews + (direction > 0 ? 1 : -1));
+            renderCardnews();
+            isAnimating = false;
+        }, 560);
+    }
+
+    function openCardnews(index = currentCardnews) {
+        if (!modal || isAnimating) return;
+        currentCardnews = wrapIndex(index);
+        renderCardnews();
+        updateModalImage();
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCardnews() {
+        if (!modal) return;
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Keep inline HTML onclick attributes working.
+    window.changeCardnews = changeCardnews;
+    window.openCardnews = openCardnews;
+    window.closeCardnews = closeCardnews;
+
+    if (modal) {
+        modal.addEventListener('click', event => {
+            if (event.target === modal || event.target.closest('.cardnews-close')) {
+                closeCardnews();
+            }
+        });
+    }
+
+    // Touch swipe on carousel and enlarged image.
+    function addSwipe(element) {
+        if (!element) return;
+        let startX = 0;
+        let startY = 0;
+
+        element.addEventListener('touchstart', event => {
+            const touch = event.changedTouches[0];
+            startX = touch.clientX;
+            startY = touch.clientY;
+        }, { passive: true });
+
+        element.addEventListener('touchend', event => {
+            const touch = event.changedTouches[0];
+            const dx = startX - touch.clientX;
+            const dy = startY - touch.clientY;
+
+            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                changeCardnews(dx > 0 ? 1 : -1);
+            }
+        }, { passive: true });
+    }
+
+    addSwipe(slider);
+    addSwipe(modal);
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && modal?.classList.contains('active')) {
+            closeCardnews();
+        } else if (modal?.classList.contains('active') && event.key === 'ArrowRight') {
+            changeCardnews(1);
+        } else if (modal?.classList.contains('active') && event.key === 'ArrowLeft') {
+            changeCardnews(-1);
+        }
+    });
+
+    renderCardnews();
+});
+</script>
+
+</body>
+</html>
+
